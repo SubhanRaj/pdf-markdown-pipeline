@@ -158,7 +158,7 @@ class AppServiceProvider extends ServiceProvider
         // Keyed by email+IP (targeted) AND IP alone (broad), whichever hits first.
         RateLimiter::for('login', function (Request $request) {
             return [
-                Limit::perMinute(5)->by(mb_strtolower(trim(is_string($e = $request->input('email')) ? $e : '')).'|'.$request->ip()),
+                Limit::perMinute(5)->by(mb_strtolower(trim(is_string($e = $request->input('email')) ? $e : '')) . '|' . $request->ip()),
                 Limit::perMinute(10)->by($request->ip()),
             ];
         });
@@ -174,7 +174,7 @@ class AppServiceProvider extends ServiceProvider
         // "submit new password" endpoint (token guessing) past a handful of tries per minute.
         RateLimiter::for('password-reset', function (Request $request) {
             return [
-                Limit::perMinute(5)->by(mb_strtolower(trim(is_string($e = $request->input('email')) ? $e : '')).'|'.$request->ip()),
+                Limit::perMinute(5)->by(mb_strtolower(trim(is_string($e = $request->input('email')) ? $e : '')) . '|' . $request->ip()),
                 Limit::perMinute(10)->by($request->ip()),
             ];
         });
